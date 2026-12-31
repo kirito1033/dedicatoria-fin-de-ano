@@ -27,7 +27,7 @@ button{margin-top:35px;padding:14px 34px;border:none;border-radius:40px;backgrou
 .letter{background:#fdf6e3;color:#3a2e1f;max-width:520px;width:100%;padding:34px 28px;border-radius:12px;box-shadow:0 10px 50px #000a;text-align:left;font-size:1rem;line-height:1.7;max-height:80vh;overflow:auto}
 .letter h2{font-family:'Dancing Script',cursive;font-size:2.2rem;color:#c0392b;margin-bottom:12px;text-align:center}
 .letter .firma{font-family:'Dancing Script',cursive;font-size:1.6rem;text-align:right;margin-top:18px}
-.gal{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:760px;margin:10px 0;max-height:45vh;overflow-y:auto;padding:10px}.gal img{width:95px;height:110px;object-fit:cover;background:#fff;padding:6px 6px 22px;border-radius:4px;box-shadow:0 6px 20px #000a;animation:pop 1s ease both}.gal img:nth-child(odd){transform:rotate(-4deg)}.gal img:nth-child(even){transform:rotate(4deg)}
+.car{position:relative;width:min(90vw,560px);height:min(42vh,340px);margin:6px 0 4px;perspective:1000px}.car img{position:absolute;left:50%;top:50%;width:min(56vw,250px);height:min(38vh,310px);object-fit:cover;background:#fff;padding:8px 8px 26px;border-radius:6px;box-shadow:0 10px 30px #000b;transition:transform .8s cubic-bezier(.4,1.4,.5,1),opacity .8s,filter .8s;opacity:0;transform:translate(-50%,-50%) scale(.5);pointer-events:none}.car img.c{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg);z-index:3;filter:none}.car img.l{opacity:.55;transform:translate(-125%,-50%) scale(.72) rotateY(35deg);z-index:2;filter:blur(1px)}.car img.r{opacity:.55;transform:translate(25%,-50%) scale(.72) rotateY(-35deg);z-index:2;filter:blur(1px)}.car .ar{position:absolute;top:50%;transform:translateY(-50%);z-index:5;margin:0;padding:8px 15px;font-size:1.3rem;border-radius:50%}.car .pv{left:0}.car .nx{right:0}.cnt{font-size:.8rem;opacity:.7}
 .hint{position:fixed;bottom:18px;width:100%;text-align:center;z-index:3;opacity:.6;font-size:.85rem}
 </style>
 </head>
@@ -47,7 +47,7 @@ button{margin-top:35px;padding:14px 34px;border:none;border-radius:40px;backgrou
   <div class="year">2027</div>
   <h1>Feliz Año Nuevo, mi amor</h1>
   <p class="sub">Toca el cielo para lanzar fuegos artificiales</p>
-  <div class="gal" id="gal"></div>
+  <div class="car" id="gal"><button class="ar pv" id="pv">&lsaquo;</button><button class="ar nx" id="nx">&rsaquo;</button></div><div class="cnt" id="cnt"></div>
   <button id="openLetter">Abrir mi carta</button>
 </section>
 
@@ -85,7 +85,10 @@ const $=id=>document.getElementById(id);
 function show(id){['s1','s2','s3','s4'].forEach(s=>$(s).classList.toggle('hidden',s!==id))}
 $('start').onclick=()=>{$('mh').style.transform='rotate(0deg)';setTimeout(()=>{show('s2');let n=10;const t=setInterval(()=>{n--;if(n>0){$('num').textContent=n;$('num').classList.remove('pop');void $('num').offsetWidth;$('num').classList.add('pop')}else{clearInterval(t);show('s3');auto=true;for(let i=0;i<8;i++)setTimeout(launch,i*200)}},1000);$('num').classList.add('pop')},1600)};
 addEventListener('pointerdown',e=>{if(e.target.tagName!=='BUTTON'&&auto&&!$('s3').classList.contains('hidden'))launch(e.clientX,e.clientY)});
-for(let i=1;i<=58;i++){const im=new Image();im.src='fotos/foto'+i+'.jpg';im.alt='Nosotros';im.onerror=()=>im.remove();$('gal').appendChild(im)}
+const ims=[];for(let i=1;i<=58;i++){const im=new Image();im.src='fotos/foto'+i+'.jpg';im.alt='Nosotros';im.loading=i<4?'eager':'lazy';$('gal').appendChild(im);ims.push(im)}
+let cur=0,tm;function paint(){const n=ims.length;ims.forEach((im,i)=>{im.className=i===cur?'c':i===(cur-1+n)%n?'l':i===(cur+1)%n?'r':'';if(im.className)im.loading='eager'});$('cnt').textContent=(cur+1)+' / '+n}
+function go(d){cur=(cur+d+ims.length)%ims.length;paint();clearInterval(tm);tm=setInterval(()=>go(1),3000)}
+$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);let sx=0;$('gal').addEventListener('touchstart',e=>sx=e.touches[0].clientX);$('gal').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(d<0?1:-1)});go(0);
 $('openLetter').onclick=()=>show('s4');
 $('back').onclick=()=>show('s3');
 </script>
