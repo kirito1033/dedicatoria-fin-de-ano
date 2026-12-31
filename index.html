@@ -27,6 +27,7 @@ button{margin-top:35px;padding:14px 34px;border:none;border-radius:40px;backgrou
 .letter{background:#fdf6e3;color:#3a2e1f;max-width:520px;width:100%;padding:34px 28px;border-radius:12px;box-shadow:0 10px 50px #000a;text-align:left;font-size:1rem;line-height:1.7;max-height:80vh;overflow:auto}
 .letter h2{font-family:'Dancing Script',cursive;font-size:2.2rem;color:#c0392b;margin-bottom:12px;text-align:center}
 .letter .firma{font-family:'Dancing Script',cursive;font-size:1.6rem;text-align:right;margin-top:18px}
+.gal{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:700px;margin:10px 0}.gal img{width:120px;height:140px;object-fit:cover;background:#fff;padding:6px 6px 22px;border-radius:4px;box-shadow:0 6px 20px #000a;animation:pop 1s ease both}.gal img:nth-child(odd){transform:rotate(-4deg)}.gal img:nth-child(even){transform:rotate(4deg)}
 .hint{position:fixed;bottom:18px;width:100%;text-align:center;z-index:3;opacity:.6;font-size:.85rem}
 </style>
 </head>
@@ -46,6 +47,7 @@ button{margin-top:35px;padding:14px 34px;border:none;border-radius:40px;backgrou
   <div class="year">2027</div>
   <h1>Feliz Año Nuevo</h1>
   <p class="sub">Toca el cielo para lanzar fuegos artificiales</p>
+  <div class="gal" id="gal"></div>
   <button id="openLetter">Abrir mi carta</button>
 </section>
 
@@ -82,6 +84,7 @@ const $=id=>document.getElementById(id);
 function show(id){['s1','s2','s3','s4'].forEach(s=>$(s).classList.toggle('hidden',s!==id))}
 $('start').onclick=()=>{$('mh').style.transform='rotate(0deg)';setTimeout(()=>{show('s2');let n=10;const t=setInterval(()=>{n--;if(n>0){$('num').textContent=n;$('num').classList.remove('pop');void $('num').offsetWidth;$('num').classList.add('pop')}else{clearInterval(t);show('s3');auto=true;for(let i=0;i<8;i++)setTimeout(launch,i*200)}},1000);$('num').classList.add('pop')},1600)};
 addEventListener('pointerdown',e=>{if(e.target.tagName!=='BUTTON'&&auto&&!$('s3').classList.contains('hidden'))launch(e.clientX,e.clientY)});
+for(let i=1;i<=8;i++){const im=new Image();im.src='fotos/foto'+i+'.jpg';im.alt='Nosotros';im.onerror=()=>im.remove();$('gal').appendChild(im)}
 $('openLetter').onclick=()=>show('s4');
 $('back').onclick=()=>show('s3');
 </script>
