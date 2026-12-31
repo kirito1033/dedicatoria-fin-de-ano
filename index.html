@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Año Nuevo 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:radial-gradient(ellipse at bottom,#1b2735 0%,#090a0f 100%);color:#fff;height:100vh;overflow:hidden;touch-action:manipulation}
+canvas{position:fixed;inset:0;z-index:1}
+.scene{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity 1s}
+.hidden{opacity:0;pointer-events:none}
+h1{font-family:'Dancing Script',cursive;font-size:clamp(2.4rem,8vw,4.5rem);color:#ffd86b;text-shadow:0 0 20px #ffb300}
+p.sub{opacity:.8;margin:10px 0 30px}
+.clock{width:220px;height:220px;border:6px solid #ffd86b;border-radius:50%;position:relative;box-shadow:0 0 40px #ffb30066,inset 0 0 30px #ffb30033;background:#0d1320}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;background:#ffd86b;border-radius:4px}
+.h{width:6px;height:60px;margin-left:-3px;transform:rotate(-2deg)}
+.m{width:4px;height:85px;margin-left:-2px;transform:rotate(-30deg);transition:transform 1.5s}
+.dot{position:absolute;width:14px;height:14px;background:#ffd86b;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.n12{position:absolute;top:8px;left:50%;transform:translateX(-50%);color:#ffd86b;font-weight:500}
+button{margin-top:35px;padding:14px 34px;border:none;border-radius:40px;background:linear-gradient(90deg,#ffb300,#ff5e9c);color:#fff;font:500 1rem Poppins;cursor:pointer;box-shadow:0 0 25px #ff5e9c88}
+#num{font-size:clamp(7rem,30vw,14rem);font-weight:500;color:#ffd86b;text-shadow:0 0 40px #ffb300}
+.pop{animation:pop .9s ease}
+@keyframes pop{0%{transform:scale(2.5);opacity:0}40%{opacity:1}100%{transform:scale(1)}}
+.year{font-size:clamp(4rem,18vw,9rem);font-weight:500;background:linear-gradient(90deg,#ffd86b,#ff5e9c,#7ad7ff);-webkit-background-clip:text;color:transparent}
+.letter{background:#fdf6e3;color:#3a2e1f;max-width:520px;width:100%;padding:34px 28px;border-radius:12px;box-shadow:0 10px 50px #000a;text-align:left;font-size:1rem;line-height:1.7;max-height:80vh;overflow:auto}
+.letter h2{font-family:'Dancing Script',cursive;font-size:2.2rem;color:#c0392b;margin-bottom:12px;text-align:center}
+.letter .firma{font-family:'Dancing Script',cursive;font-size:1.6rem;text-align:right;margin-top:18px}
+.hint{position:fixed;bottom:18px;width:100%;text-align:center;z-index:3;opacity:.6;font-size:.85rem}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<section class="scene" id="s1">
+  <h1>Ya casi es medianoche</h1>
+  <p class="sub">El último minuto del año es para ti</p>
+  <div class="clock"><span class="n12">12</span><div class="hand h"></div><div class="hand m" id="mh"></div><div class="dot"></div></div>
+  <button id="start">Llevar la aguja a las 12</button>
+</section>
+
+<section class="scene hidden" id="s2"><div id="num">10</div></section>
+
+<section class="scene hidden" id="s3">
+  <div class="year">2027</div>
+  <h1>Feliz Año Nuevo</h1>
+  <p class="sub">Toca el cielo para lanzar fuegos artificiales</p>
+  <button id="openLetter">Abrir mi carta</button>
+</section>
+
+<section class="scene hidden" id="s4">
+  <div class="letter">
+    <h2>Para ti</h2>
+    <p>Se va un año lleno de momentos que guardo con cariño: las risas, los días difíciles que superamos juntos y cada pequeño detalle que hizo especial el camino.</p>
+    <p>Gracias por estar, por tu paciencia y por hacer que todo valga la pena. Que este 2027 nos traiga salud, sueños cumplidos y muchas más historias por vivir.</p>
+    <p>Brindo por ti, por nosotros y por todo lo que viene.</p>
+    <p class="firma">Con todo mi cariño</p>
+  </div>
+  <button id="back">Ver los fuegos otra vez</button>
+</section>
+
+<div class="hint" id="hint"></div>
+
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const stars=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4,t:Math.random()*6}));
+let parts=[],rockets=[],auto=false;
+const cols=['#ffd86b','#ff5e9c','#7ad7ff','#9bff8a','#ffffff','#ff8c42'];
+function launch(tx,ty){rockets.push({x:tx??Math.random()*W,y:H,ty:ty??H*(.15+Math.random()*.35),c:cols[Math.random()*cols.length|0]})}
+function burst(r){const n=80,heart=Math.random()<.3;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;let vx,vy;
+ if(heart){vx=16*Math.sin(a)**3*.25;vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.25}
+ else{const s=Math.random()*5+1;vx=Math.cos(a)*s;vy=Math.sin(a)*s}
+ parts.push({x:r.x,y:r.y,vx,vy,l:1,c:r.c})}}
+function loop(){x.fillStyle='rgba(9,10,15,.25)';x.fillRect(0,0,W,H);
+ stars.forEach(s=>{s.t+=.03;x.globalAlpha=.4+Math.sin(s.t)*.4;x.fillStyle='#fff';x.fillRect(s.x*W,s.y*H,s.r,s.r)});x.globalAlpha=1;
+ rockets=rockets.filter(r=>{r.y-=8;x.fillStyle=r.c;x.fillRect(r.x,r.y,2,8);if(r.y<=r.ty){burst(r);return false}return true});
+ parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.l-=.012;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();return p.l>0});
+ x.globalAlpha=1;if(auto&&Math.random()<.04)launch();requestAnimationFrame(loop)}loop();
+const $=id=>document.getElementById(id);
+function show(id){['s1','s2','s3','s4'].forEach(s=>$(s).classList.toggle('hidden',s!==id))}
+$('start').onclick=()=>{$('mh').style.transform='rotate(0deg)';setTimeout(()=>{show('s2');let n=10;const t=setInterval(()=>{n--;if(n>0){$('num').textContent=n;$('num').classList.remove('pop');void $('num').offsetWidth;$('num').classList.add('pop')}else{clearInterval(t);show('s3');auto=true;for(let i=0;i<8;i++)setTimeout(launch,i*200)}},1000);$('num').classList.add('pop')},1600)};
+addEventListener('pointerdown',e=>{if(e.target.tagName!=='BUTTON'&&auto&&!$('s3').classList.contains('hidden'))launch(e.clientX,e.clientY)});
+$('openLetter').onclick=()=>show('s4');
+$('back').onclick=()=>show('s3');
+</script>
+</body>
+</html>
