@@ -2,106 +2,124 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050817">
 <title>Feliz Año Nuevo 2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Poppins,sans-serif;background:radial-gradient(ellipse at bottom,#1b2735 0%,#090a0f 100%);color:#fff;height:100vh;overflow:hidden;touch-action:manipulation}
-canvas{position:fixed;inset:0;z-index:1}
-.scene{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity 1s}
-.hidden{opacity:0;pointer-events:none}
-h1{font-family:'Dancing Script',cursive;font-size:clamp(2.4rem,8vw,4.5rem);color:#ffd86b;text-shadow:0 0 20px #ffb300}
-p.sub{opacity:.8;margin:10px 0 30px}
-.clock{width:220px;height:220px;border:6px solid #ffd86b;border-radius:50%;position:relative;box-shadow:0 0 40px #ffb30066,inset 0 0 30px #ffb30033;background:#0d1320}
-.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;background:#ffd86b;border-radius:4px}
-.h{width:6px;height:60px;margin-left:-3px;transform:rotate(-2deg)}
-.m{width:4px;height:85px;margin-left:-2px;transform:rotate(-30deg);transition:transform 1.5s}
-.dot{position:absolute;width:14px;height:14px;background:#ffd86b;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
-.n12{position:absolute;top:8px;left:50%;transform:translateX(-50%);color:#ffd86b;font-weight:500}
-button{margin-top:35px;padding:14px 34px;border:none;border-radius:40px;background:linear-gradient(90deg,#ffb300,#ff5e9c);color:#fff;font:500 1rem Poppins;cursor:pointer;box-shadow:0 0 25px #ff5e9c88}
-#num{font-size:clamp(7rem,30vw,14rem);font-weight:500;color:#ffd86b;text-shadow:0 0 40px #ffb300}
-.pop{animation:pop .9s ease}
-@keyframes pop{0%{transform:scale(2.5);opacity:0}40%{opacity:1}100%{transform:scale(1)}}
-.year{font-size:clamp(4rem,18vw,9rem);font-weight:500;background:linear-gradient(90deg,#ffd86b,#ff5e9c,#7ad7ff);-webkit-background-clip:text;color:transparent}
-.letter{background:#fdf6e3;color:#3a2e1f;max-width:520px;width:100%;padding:34px 28px;border-radius:12px;box-shadow:0 10px 50px #000a;text-align:left;font-size:1rem;line-height:1.7;max-height:80vh;overflow:auto}
-.letter h2{font-family:'Dancing Script',cursive;font-size:2.2rem;color:#c0392b;margin-bottom:12px;text-align:center}
-.letter .firma{font-family:'Dancing Script',cursive;font-size:1.6rem;text-align:right;margin-top:18px}
-.car{opacity:0;transition:opacity 2s;position:relative;width:min(90vw,560px);height:min(42vh,340px);margin:6px 0 4px;perspective:1000px}.car img{position:absolute;left:50%;top:50%;width:min(56vw,250px);height:min(38vh,310px);object-fit:cover;background:#fff;padding:8px 8px 26px;border-radius:6px;box-shadow:0 10px 30px #000b;transition:transform 1.4s cubic-bezier(.4,1.3,.5,1),opacity 1.4s,filter 1.4s;opacity:0;transform:translate(-50%,-50%) scale(.5);pointer-events:none}.car img.c{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg);z-index:3;filter:none}.car img.l{opacity:.55;transform:translate(-125%,-50%) scale(.72) rotateY(35deg);z-index:2;filter:blur(1px)}.car img.r{opacity:.55;transform:translate(25%,-50%) scale(.72) rotateY(-35deg);z-index:2;filter:blur(1px)}.car .ar{position:absolute;top:50%;transform:translateY(-50%);z-index:5;margin:0;padding:8px 15px;font-size:1.3rem;border-radius:50%}.car .pv{left:0}.car .nx{right:0}.cnt{font-size:.8rem;opacity:0;transition:opacity 2s}.car.on{opacity:1}.cnt.on{opacity:.7}
-.hint{position:fixed;bottom:18px;width:100%;text-align:center;z-index:3;opacity:.6;font-size:.85rem}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e9d29a' d='M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 6-8 11-8 11z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 
+<!-- Controles flotantes -->
+<nav class="controls" aria-label="Controles">
+  <button id="btnMusic" class="ic" aria-label="Música" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+  <button id="btnSound" class="ic" aria-label="Sonido de fuegos artificiales" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button>
+  <button id="btnTick" class="ic off" aria-label="Tic-tac del reloj" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></button>
+  <button id="btnFinale" class="ic" aria-label="Lanzar gran final" title="Lanzar gran final" hidden><svg viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg></button>
+</nav>
+
+<!-- 1. Reloj de medianoche -->
 <section class="scene" id="s1">
-  <h1>Ya casi es medianoche</h1>
-  <p class="sub">El último minuto del año es para ti</p>
-  <div class="clock"><span class="n12">12</span><div class="hand h"></div><div class="hand m" id="mh"></div><div class="dot"></div></div>
-  <button id="start">Llevar la aguja a las 12</button>
-</section>
-
-<section class="scene hidden" id="s2"><div id="num">10</div></section>
-
-<section class="scene hidden" id="s3">
-  <div class="year">2027</div>
-  <h1>Feliz Año Nuevo, mi amor</h1>
-  <p class="sub">Toca el cielo para lanzar fuegos artificiales</p>
-  <div class="car" id="gal"><button class="ar pv" id="pv">&lsaquo;</button><button class="ar nx" id="nx">&rsaquo;</button></div><div class="cnt" id="cnt"></div>
-  <button id="openLetter">Abrir mi carta</button>
-</section>
-
-<section class="scene hidden" id="s4">
-  <div class="letter">
-    <h2>Para Leidy</h2>
-    <p>Mi amor, mientras este año se despide, solo puedo pensar en lo afortunado que soy de tenerte. Cada una de estas fotos guarda un pedacito de nosotros: tu sonrisa, tus abrazos, nuestras locuras y esos momentos sencillos que contigo se vuelven inolvidables.</p>
-    <p>Gracias por quedarte en los días buenos y también en los difíciles, por tu paciencia, por cuidarme y por hacerme sentir en casa cada vez que estoy a tu lado. Eres mi lugar favorito, mi calma y mi alegría.</p>
-    <p>No sé todo lo que traerá el 2027, pero sí sé que quiero vivirlo contigo: seguir riendo juntos, cumplir nuestros sueños y llenar muchas más fotos de recuerdos bonitos.</p>
-    <p>Te amo con todo mi corazón, hoy, mañana y todos los años que vengan.</p>
-    <p class="firma">Con todo mi cariño,<br>Cristian</p>
+  <h1 data-t="tituloReloj"></h1>
+  <p class="sub" data-t="subReloj"></p>
+  <div class="watch">
+    <svg id="clock" viewBox="0 0 300 340" role="img" aria-label="Reloj a punto de marcar la medianoche">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".35" stop-color="#d9b56a"/><stop offset=".65" stop-color="#f6e3ae"/><stop offset="1" stop-color="#8f6c2e"/></linearGradient>
+        <radialGradient id="glass" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".45" stop-color="#1b2450" stop-opacity=".65"/><stop offset="1" stop-color="#050817" stop-opacity=".9"/></radialGradient>
+      </defs>
+      <circle cx="150" cy="20" r="17" fill="none" stroke="url(#gold)" stroke-width="5"/>
+      <rect x="135" y="30" width="30" height="22" rx="4" fill="url(#gold)"/>
+      <circle cx="150" cy="190" r="142" fill="url(#gold)"/>
+      <circle cx="150" cy="190" r="130" fill="#0b1030"/>
+      <circle cx="150" cy="190" r="126" fill="url(#glass)" stroke="url(#gold)" stroke-width="2"/>
+      <circle cx="150" cy="190" r="96" fill="none" stroke="#d9b56a" stroke-opacity=".3"/>
+      <g id="ticks"></g>
+      <g id="numbers"></g>
+      <line id="hourHand" x1="150" y1="204" x2="150" y2="128" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+      <g id="minHand">
+        <line x1="150" y1="212" x2="150" y2="88" stroke="#f6e3ae" stroke-width="5" stroke-linecap="round"/>
+        <circle class="grab" cx="150" cy="94" r="11"/>
+      </g>
+      <circle cx="150" cy="190" r="10" fill="url(#gold)"/>
+      <path d="M62 140A105 105 0 0 1 140 82" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>
+    </svg>
   </div>
-  <button id="back">Ver los fuegos otra vez</button>
+  <p class="guide" id="guide" data-t="guiaReloj"></p>
+  <button class="btn ghost" id="start" data-t="botonReloj"></button>
 </section>
 
-<div class="hint" id="hint"></div>
+<!-- Cuenta regresiva -->
+<section class="scene off" id="s2"><div id="num" aria-live="polite">10</div></section>
 
-<script>
-const c=document.getElementById('c'),x=c.getContext('2d');let W,H;
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-const stars=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4,t:Math.random()*6}));
-let parts=[],rockets=[],auto=false;
-const cols=['#ffd86b','#ff5e9c','#7ad7ff','#9bff8a','#ffffff','#ff8c42'];
-function launch(tx,ty){rockets.push({x:tx??Math.random()*W,y:H,ty:ty??H*(.15+Math.random()*.35),c:cols[Math.random()*cols.length|0]})}
-function burst(r){const n=80,heart=Math.random()<.3;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;let vx,vy;
- if(heart){vx=16*Math.sin(a)**3*.25;vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.25}
- else{const s=Math.random()*5+1;vx=Math.cos(a)*s;vy=Math.sin(a)*s}
- parts.push({x:r.x,y:r.y,vx,vy,l:1,c:r.c})}}
-function loop(){x.fillStyle='rgba(9,10,15,.25)';x.fillRect(0,0,W,H);
- stars.forEach(s=>{s.t+=.03;x.globalAlpha=.4+Math.sin(s.t)*.4;x.fillStyle='#fff';x.fillRect(s.x*W,s.y*H,s.r,s.r)});x.globalAlpha=1;
- rockets=rockets.filter(r=>{r.y-=8;x.fillStyle=r.c;x.fillRect(r.x,r.y,2,8);if(r.y<=r.ty){burst(r);return false}return true});
- parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.l-=.012;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();return p.l>0});
- x.globalAlpha=1;if(auto&&Math.random()<.04)launch();requestAnimationFrame(loop)}loop();
-const $=id=>document.getElementById(id);
-function show(id){['s1','s2','s3','s4'].forEach(s=>$(s).classList.toggle('hidden',s!==id))}
-$('start').onclick=()=>{$('mh').style.transform='rotate(0deg)';setTimeout(()=>{show('s2');let n=10;const t=setInterval(()=>{n--;if(n>0){$('num').textContent=n;$('num').classList.remove('pop');void $('num').offsetWidth;$('num').classList.add('pop')}else{clearInterval(t);show('s3');auto=true;startCar();for(let i=0;i<8;i++)setTimeout(launch,i*200)}},1000);$('num').classList.add('pop')},1600)};
-addEventListener('pointerdown',e=>{if(e.target.tagName!=='BUTTON'&&auto&&!$('s3').classList.contains('hidden'))launch(e.clientX,e.clientY)});
-let AC=null;function unlock(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)()}AC.resume()}
-function synthMusic(){const out=AC.createGain();out.gain.setValueAtTime(0,AC.currentTime);out.gain.linearRampToValueAtTime(.22,AC.currentTime+4);
- const dl=AC.createDelay();dl.delayTime.value=.45;const fb=AC.createGain();fb.gain.value=.35;dl.connect(fb);fb.connect(dl);out.connect(AC.destination);out.connect(dl);dl.connect(AC.destination);
- const prog=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,349.2]];
- const mel=[659.3,587.3,523.3,587.3,659.3,784,659.3,587.3,523.3,440,523.3,587.3,523.3,493.9,440,392];
- function note(f,t,d,v,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.1)}
- let bar=0,next=AC.currentTime+.2;const B=3.2;
- (function sched(){while(next<AC.currentTime+B*2){const ch=prog[bar%4];ch.forEach((f,i)=>{note(f/2,next,B*1.1,.05,'sine');note(f,next+i*.4,2.2,.06,'triangle')});
-  for(let k=0;k<2;k++){const m=mel[(bar*2+k)%mel.length];note(m,next+k*B/2+.8,1.8,.05,'sine')}bar++;next+=B}setTimeout(sched,1000)})()}
-function startMusic(){const a=new Audio('musica.mp3');a.loop=true;a.volume=0;a.play().then(()=>{let v=0;const t=setInterval(()=>{v+=.02;a.volume=Math.min(v,.5);if(v>=.5)clearInterval(t)},150)}).catch(()=>{if(AC)synthMusic()})}
-$('start').addEventListener('click',unlock);
-const ims=[];for(let i=1;i<=58;i++){const im=new Image();im.src='fotos/foto'+i+'.jpg';im.alt='Nosotros';im.loading=i<4?'eager':'lazy';$('gal').appendChild(im);ims.push(im)}
-let cur=0,tm;function paint(){const n=ims.length;ims.forEach((im,i)=>{im.className=i===cur?'c':i===(cur-1+n)%n?'l':i===(cur+1)%n?'r':'';if(im.className)im.loading='eager'});$('cnt').textContent=(cur+1)+' / '+n}
-function go(d){cur=(cur+d+ims.length)%ims.length;paint();clearInterval(tm);tm=setInterval(()=>go(1),5500)}
-$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);let sx=0;$('gal').addEventListener('touchstart',e=>sx=e.touches[0].clientX);$('gal').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(d<0?1:-1)});paint();let carOn=false;function startCar(){if(carOn)return;carOn=true;setTimeout(()=>{$('gal').classList.add('on');startMusic();$('cnt').classList.add('on');go(0)},5000)}
-$('openLetter').onclick=()=>show('s4');
-$('back').onclick=()=>show('s3');
-</script>
+<!-- 2. Cielo de 2027 -->
+<section class="scene off" id="s3">
+  <header>
+    <div class="year" id="year"></div>
+    <h2 data-t="saludo"></h2>
+    <p class="sub" data-t="subCielo"></p>
+  </header>
+  <div class="memories" id="memories">
+    <div class="car" id="car" aria-label="Nuestros recuerdos">
+      <button class="ar pv" id="pv" aria-label="Foto anterior">&lsaquo;</button>
+      <button class="ar nx" id="nx" aria-label="Foto siguiente">&rsaquo;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="cnt" id="cnt"></div>
+  </div>
+  <div class="together" id="together" hidden></div>
+  <div class="actions">
+    <button class="btn" id="openLetter" data-t="abrirCarta"></button>
+    <button class="btn ghost" id="wishBtn" data-t="pedirDeseo"></button>
+  </div>
+</section>
+
+<!-- 3. Sobre y carta -->
+<section class="scene off" id="s4">
+  <button class="envelope" id="envelope" aria-label="Romper el sello y abrir la carta">
+    <span class="paper-in"></span>
+    <span class="flap"></span>
+    <span class="pocket"></span>
+    <span class="to"></span>
+    <span class="seal"><i></i></span>
+    <span class="tap">Toca el sello</span>
+  </button>
+  <article class="letter" id="letter" hidden>
+    <h2 id="letterTitle"></h2>
+    <div id="letterBody"></div>
+    <p class="firma" id="firma"></p>
+    <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 6-8 11-8 11z"/></svg>
+    <svg class="cheers" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="#b8893f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h14l-2 12a5 5 0 0 1-10 0z" transform="rotate(-14 21 20)"/><path d="M21 22v12M16 35h10" transform="rotate(-14 21 20)"/><path d="M36 4h14l-2 12a5 5 0 0 1-10 0z" transform="rotate(14 43 20)"/><path d="M43 22v12M38 35h10" transform="rotate(14 43 20)"/><path d="M32 3v3M28 6l2 2M36 6l-2 2" stroke="#e9b85a"/></g></svg>
+  </article>
+  <button class="btn" id="back" data-t="verFuegos"></button>
+</section>
+
+<!-- Visor de fotos -->
+<div class="modal" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="close" data-close aria-label="Cerrar">&times;</button>
+  <button class="ar pv" id="lbPv" aria-label="Foto anterior">&lsaquo;</button>
+  <figure><img id="lbImg" alt="Nosotros"><figcaption id="lbCap"></figcaption></figure>
+  <button class="ar nx" id="lbNx" aria-label="Foto siguiente">&rsaquo;</button>
+</div>
+
+<!-- Deseo -->
+<div class="modal" id="wishModal" hidden role="dialog" aria-modal="true" aria-label="Pedir un deseo">
+  <form class="wishbox" id="wishForm">
+    <label for="wishText">Escribe tu deseo y déjalo subir al cielo</label>
+    <input id="wishText" maxlength="60" autocomplete="off" placeholder="Que sigamos juntos">
+    <div class="actions"><button class="btn" type="submit">Soltar el farol</button><button class="btn ghost" type="button" data-close>Cerrar</button></div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="flash" id="flash"></div>
+<audio id="music" loop preload="none"></audio>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
